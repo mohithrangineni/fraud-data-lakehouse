@@ -1,0 +1,33 @@
+# Generated data — reproducible from scripts/generate_data.py, do not commit
+data/raw/
+data/streaming/
+data/processed/
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Airflow / dbt / Terraform local state
+airflow.cfg
+airflow.db
+logs/
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/*.tfplan
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

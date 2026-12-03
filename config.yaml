@@ -1,0 +1,47 @@
+# Fraud Data Lakehouse — configuration
+# All paths are relative to the project root.
+
+paths:
+  raw_dir: data/raw
+  streaming_dir: data/streaming
+  processed_dir: data/processed
+  raw_transactions: data/raw/transactions.csv
+  raw_customers: data/raw/customers.csv
+  raw_merchants: data/raw/merchants.csv
+  fraud_summary: data/processed/fraud_summary.csv
+  customer_features: data/processed/customer_features.csv
+  dq_report: data/processed/dq_report.json
+  streaming_queue: data/streaming/raw_events.jsonl
+  streaming_output: data/processed/streaming/scored_events.csv
+
+generator:
+  default_rows: 1000
+  seed: 42
+  n_customers: 200
+  n_merchants: 50
+  start_date: "2026-11-25"
+  n_days: 8
+
+risk:
+  fraud_threshold: 70
+  max_score: 100
+
+data_quality:
+  fraud_rate_min: 0.001
+  fraud_rate_max: 0.20
+  expected_columns:
+    - transaction_id
+    - customer_id
+    - merchant_id
+    - timestamp
+    - transaction_date
+    - amount_usd
+    - currency
+    - merchant_category
+    - channel
+    - device_id
+    - country
+    - is_high_value
+    - is_night
+    - risk_score
+    - fraud_flag

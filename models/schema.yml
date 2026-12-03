@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: Cleaned, typed transactions from the lakehouse.
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: amount_usd
+        tests: [not_null]
+      - name: risk_score
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+  - name: fct_transactions
+    description: Fact table — one row per scored transaction.
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: fraud_flag
+        tests:
+          - accepted_values:
+              values: [0, 1]
+  - name: fraud_daily_summary
+    description: Daily fraud summary mart.
+    columns:
+      - name: transaction_date
+        tests: [unique, not_null]
+      - name: fraud_rate
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1

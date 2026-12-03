@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: lakehouse
+    description: Partitioned lakehouse tables written by src/pipeline.py
+    database: fraud_db
+    schema: processed
+    tables:
+      - name: transactions
+        description: Scored transactions, partitioned by transaction_date (dt=)
+        columns:
+          - name: transaction_id
+            tests: [unique, not_null]
+          - name: customer_id
+            tests: [not_null]
+          - name: amount_usd
+            tests: [not_null]
+      - name: customers
+        description: Synthetic customers from data/raw/customers.csv
+      - name: merchants
+        description: Synthetic merchants from data/raw/merchants.csv
